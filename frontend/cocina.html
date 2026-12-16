@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/cocina.css">
+    <title>Cocina | Sazón Limeña</title>
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor cabecera__barra">
+            <span class="logo">
+                <img class="logo__icono" src="/img/logo.svg" alt="">
+                <span class="logo__texto">Sazón <strong>Limeña</strong></span>
+            </span>
+            <span class="cabecera__vista">Panel de cocina</span>
+            <div class="cabecera__usuario">
+                <span class="conexion">
+                    <span id="estado-punto" class="conexion__punto"></span>
+                    <span id="estado-texto">Conectando...</span>
+                </span>
+                <span id="usuario-nombre" class="cabecera__nombre"></span>
+                <span class="etiqueta-rol">Cocina</span>
+                <button id="boton-salir" class="boton boton--borde">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor cocina">
+        <div class="tablero">
+            <section class="columna columna--pendiente">
+                <header class="columna__cabecera">
+                    <h2>Nuevos</h2>
+                    <span id="contador-pendiente" class="contador">0</span>
+                </header>
+                <div id="lista-pendiente" class="columna__lista"></div>
+            </section>
+
+            <section class="columna columna--en_preparacion">
+                <header class="columna__cabecera">
+                    <h2>En preparación</h2>
+                    <span id="contador-en_preparacion" class="contador">0</span>
+                </header>
+                <div id="lista-en_preparacion" class="columna__lista"></div>
+            </section>
+
+            <section class="columna columna--listo">
+                <header class="columna__cabecera">
+                    <h2>Listos para servir</h2>
+                    <span id="contador-listo" class="contador">0</span>
+                </header>
+                <div id="lista-listo" class="columna__lista"></div>
+            </section>
+        </div>
+    </main>
+
+    <div id="avisos" class="avisos"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/comun.js"></script>
+    <script src="/js/cocina.js"></script>
+</body>
+</html>

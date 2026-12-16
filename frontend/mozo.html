@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/mozo.css">
+    <title>Toma de pedidos | Sazón Limeña</title>
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor cabecera__barra">
+            <span class="logo">
+                <img class="logo__icono" src="/img/logo.svg" alt="">
+                <span class="logo__texto">Sazón <strong>Limeña</strong></span>
+            </span>
+            <span class="cabecera__vista">Toma de pedidos</span>
+            <div class="cabecera__usuario">
+                <span class="conexion">
+                    <span id="estado-punto" class="conexion__punto"></span>
+                    <span id="estado-texto">Conectando...</span>
+                </span>
+                <span id="usuario-nombre" class="cabecera__nombre"></span>
+                <span class="etiqueta-rol">Mozo</span>
+                <button id="boton-salir" class="boton boton--borde">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor mozo">
+        <section class="panel">
+            <h2>Nuevo pedido</h2>
+            <form id="form-pedido">
+                <h3 class="paso">1. Elige la mesa</h3>
+                <div id="mesas" class="mesas"></div>
+
+                <h3 class="paso">2. Agrega los platos</h3>
+                <div id="carta" class="carta">
+                    <p class="vacio">Cargando la carta...</p>
+                </div>
+
+                <h3 class="paso">3. Nota para cocina <span>(opcional)</span></h3>
+                <textarea id="input-nota" class="nota" maxlength="200" rows="2" placeholder="Ej: lomo sin cebolla, ceviche poco picante"></textarea>
+
+                <div class="resumen">
+                    <div>
+                        <p id="resumen-mesa" class="resumen__mesa">Sin mesa</p>
+                        <p id="resumen-platos" class="resumen__platos">0 platos</p>
+                    </div>
+                    <strong id="resumen-total" class="resumen__total">S/ 0.00</strong>
+                </div>
+
+                <button id="boton-enviar" type="submit" class="boton boton--primario boton--ancho">Enviar a cocina</button>
+            </form>
+        </section>
+
+        <section class="panel mozo__pedidos">
+            <h2>Mis pedidos <span id="contador-pedidos" class="contador">0</span></h2>
+            <p id="sin-pedidos" class="vacio">Todavía no tienes pedidos activos.</p>
+            <div id="lista-pedidos" class="lista-pedidos"></div>
+        </section>
+    </main>
+
+    <div id="avisos" class="avisos"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/comun.js"></script>
+    <script src="/js/mozo.js"></script>
+</body>
+</html>

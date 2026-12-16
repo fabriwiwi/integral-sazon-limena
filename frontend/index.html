@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/login.css">
+    <title>Iniciar sesión | Sazón Limeña</title>
+</head>
+<body>
+    <main class="login">
+        <section class="login__panel">
+            <div class="login__tarjeta">
+                <span class="logo">
+                    <img class="logo__icono" src="/img/logo.svg" alt="">
+                    <span class="logo__texto">Sazón <strong>Limeña</strong></span>
+                </span>
+
+                <h1>Gestión de pedidos</h1>
+                <p class="login__descripcion">Ingresa con tu usuario de mozo o de cocina para empezar el servicio.</p>
+
+                <form id="form-login" class="login__form" novalidate>
+                    <label for="input-usuario">Usuario</label>
+                    <input id="input-usuario" type="text" autocomplete="username" placeholder="Ej: mozo1" required>
+
+                    <label for="input-clave">Contraseña</label>
+                    <input id="input-clave" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+
+                    <p id="login-error" class="login__error" hidden></p>
+
+                    <button id="boton-ingresar" type="submit" class="boton boton--primario boton--ancho">Ingresar</button>
+                </form>
+            </div>
+        </section>
+
+        <aside class="login__portada">
+            <div class="login__portada-texto">
+                <span>Del salón a la cocina</span>
+                <p>Los pedidos llegan al instante, sin papelitos ni gritos.</p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="/js/comun.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

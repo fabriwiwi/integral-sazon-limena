@@ -1,0 +1,276 @@
+.mozo {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: start;
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+.mozo__pedidos {
+  position: sticky;
+  top: 96px;
+}
+
+.paso {
+  font-family: var(--fuente-texto);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--terracota);
+  margin: 22px 0 12px;
+}
+
+.paso:first-of-type {
+  margin-top: 0;
+}
+
+.paso span {
+  color: var(--texto-suave);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.mesas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.mesa {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--borde);
+  background: var(--crema);
+  color: var(--carbon);
+  cursor: pointer;
+}
+
+.mesa small {
+  font-size: 0.68rem;
+  color: var(--texto-suave);
+}
+
+.mesa strong {
+  font-size: 1.3rem;
+  font-family: var(--fuente-titulos);
+}
+
+.mesa:hover {
+  border-color: var(--terracota);
+}
+
+.mesa--seleccionada {
+  background: var(--terracota);
+  border-color: var(--terracota);
+  color: var(--blanco);
+}
+
+.mesa--seleccionada small {
+  color: var(--arena);
+}
+
+.carta__categoria {
+  font-size: 1.05rem;
+  margin: 14px 0 6px;
+}
+
+.plato {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--arena);
+}
+
+.plato__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.plato__nombre {
+  font-weight: 500;
+  color: var(--carbon);
+}
+
+.plato__precio {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.plato--elegido .plato__nombre {
+  color: var(--terracota);
+}
+
+.cantidad {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cantidad button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cantidad button:hover {
+  border-color: var(--terracota);
+  color: var(--terracota);
+}
+
+.cantidad span {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.nota {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  resize: vertical;
+}
+
+.nota:focus {
+  outline: 2px solid var(--terracota);
+  outline-offset: -1px;
+}
+
+.resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px 0 14px;
+  padding: 14px 16px;
+  background: var(--arena);
+}
+
+.resumen__mesa {
+  font-weight: 600;
+  color: var(--carbon);
+}
+
+.resumen__platos {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.resumen__total {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  color: var(--terracota);
+}
+
+#boton-enviar {
+  padding: 14px 22px;
+}
+
+.lista-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+}
+
+.pedido-mozo {
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--dorado);
+  padding: 16px;
+}
+
+.pedido-mozo--en_preparacion {
+  border-left-color: var(--terracota);
+}
+
+.pedido-mozo--listo {
+  border-left-color: var(--exito);
+  background: #f3faf4;
+}
+
+.pedido-mozo--resaltado {
+  animation: resaltar 1s ease-out 2;
+}
+
+.pedido-mozo__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pedido-mozo__cabecera h3 {
+  font-size: 1.2rem;
+}
+
+.pedido-mozo__meta {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  margin: 2px 0 10px;
+}
+
+.pedido-mozo__platos {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.pedido-mozo__platos strong {
+  color: var(--terracota);
+  margin-right: 4px;
+}
+
+.progreso {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.progreso li {
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+  padding-top: 6px;
+  border-top: 4px solid var(--borde);
+}
+
+.progreso li.progreso__paso--hecho {
+  border-top-color: var(--exito);
+  color: var(--carbon);
+  font-weight: 500;
+}
+
+.pedido-mozo .boton {
+  margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+  .mozo {
+    grid-template-columns: 1fr;
+  }
+
+  .mozo__pedidos {
+    position: static;
+  }
+
+  .lista-pedidos {
+    max-height: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .mesas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

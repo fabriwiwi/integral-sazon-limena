@@ -1,0 +1,111 @@
+.login {
+  display: grid;
+  grid-template-columns: minmax(380px, 1fr) 1.2fr;
+  min-height: 100vh;
+}
+
+.login__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.login__tarjeta {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login__tarjeta h1 {
+  font-size: 2.2rem;
+  margin: 36px 0 8px;
+}
+
+.login__descripcion {
+  color: var(--texto-suave);
+  margin-bottom: 28px;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login__form label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--carbon);
+  margin-bottom: 6px;
+}
+
+.login__form input {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  color: var(--texto);
+}
+
+.login__form input:focus {
+  outline: 2px solid var(--terracota);
+  outline-offset: -1px;
+}
+
+.login__error {
+  margin: -4px 0 16px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  background: #fbe4e2;
+  color: var(--error);
+}
+
+.login__form .boton {
+  padding: 13px 22px;
+}
+
+.login__portada {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 48px;
+  background: url('/img/fondo-login.jpg') center / cover;
+}
+
+.login__portada::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(43, 33, 28, 0.85), rgba(43, 33, 28, 0.1) 60%);
+}
+
+.login__portada-texto {
+  position: relative;
+  max-width: 460px;
+  color: var(--crema);
+}
+
+.login__portada-texto span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--dorado);
+  margin-bottom: 10px;
+}
+
+.login__portada-texto p {
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 860px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login__portada {
+    display: none;
+  }
+}
